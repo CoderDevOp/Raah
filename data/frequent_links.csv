@@ -1,0 +1,37 @@
+link_id,mode,operator,name,from_station,to_station,minutes,fare,first_departure,last_departure,every_min,comfort
+L01,metro,Delhi Metro,Airport Express,DEL-M-NDLS,DEL-M-AIR,22,60,05:00,23:00,12,4
+L02,metro,Delhi Metro,Yellow Line,DEL-M-NDLS,DEL-M-KG,8,20,05:30,23:00,5,3
+L03,metro,Delhi Metro,Yellow Line,DEL-M-NDLS,DEL-M-HK,23,40,05:30,23:00,5,3
+L04,metro,Mumbai Metro,Aqua Line,BOM-M-AIR,BOM-M-DDR,24,40,06:00,22:30,8,4
+L05,metro,Mumbai Metro,Aqua Line,BOM-M-DDR,BOM-M-MC,14,30,06:00,22:30,8,4
+L06,metro,Mumbai Metro,Aqua Line,BOM-M-MC,BOM-M-CSMT,10,20,06:00,22:30,8,4
+L07,metro,Jaipur Metro,Pink Line,JAI-M-RAIL,JAI-M-SC,3,10,06:00,22:00,12,3
+L08,metro,Namma Metro,Purple Line,BLR-M-MAJ,BLR-M-IND,17,30,05:30,23:00,8,3
+L09,bus,Sample City Bus,Airport Bus,BLR-BUS,BLR-AIR,75,300,00:00,23:30,30,3
+L10,metro,Hyderabad Metro,Blue Line,HYD-M-SEC,HYD-M-AMP,16,35,06:00,23:00,7,3
+L11,metro,Hyderabad Metro,Red Line,HYD-M-AMP,HYD-M-MGBS,18,35,06:00,23:00,7,3
+L12,bus,Sample City Bus,Airport Bus,HYD-BUS,HYD-AIR,55,250,04:00,23:00,30,3
+L13,metro,Chennai Metro,Airport Line,MAA-M-CEN,MAA-M-AIR,40,40,05:00,23:00,10,4
+L14,metro,Chennai Metro,Green Line,MAA-M-CEN,MAA-M-CMBT,22,30,05:00,23:00,10,4
+L15,metro,Kolkata Metro,Green Line,CCU-M-HWH,CCU-M-ESP,7,10,07:00,21:45,12,3
+L16,metro,Kolkata Metro,Blue Line,CCU-M-ESP,CCU-M-NOA,26,25,07:00,21:30,8,3
+L17,metro,Kolkata Metro,Yellow Line,CCU-M-NOA,CCU-M-AIR,12,10,07:00,21:30,15,3
+L18,bus,Sample City Bus,Airport Shuttle,GOA-AIR-GOI,GOA-BUS,55,150,07:00,22:00,60,3
+L19,bus,Sample City Bus,Airport Shuttle,GOA-AIR-GOX,GOA-BUS,60,200,07:00,22:00,60,3
+L20,bus,Sample City Bus,Panaji - Madgaon Shuttle,GOA-BUS,GOA-RAIL-MAO,60,60,06:30,21:00,20,2
+L21,metro,Delhi Metro,Yellow Line,DEL-M-KG,DEL-M-HK,31,50,05:30,23:00,5,3
+L22,metro,Mumbai Metro,Aqua Line,BOM-M-AIR,BOM-M-MC,38,50,06:00,22:30,8,4
+L23,metro,Mumbai Metro,Aqua Line,BOM-M-AIR,BOM-M-CSMT,48,60,06:00,22:30,8,4
+L24,metro,Mumbai Metro,Aqua Line,BOM-M-DDR,BOM-M-CSMT,24,40,06:00,22:30,8,4
+L25,metro,Pune Metro,Purple Line,PNQ-M-RAIL,PNQ-M-SWG,9,20,06:00,22:00,8,3
+L26,bus,Sample City Bus,Airport Bus,AMD-BUS,AMD-AIR,45,50,06:00,22:00,30,3
+L27,metro,Lucknow Metro,Red Line,LKO-M-AIR,LKO-M-ALM,10,20,06:00,22:00,8,3
+L28,metro,Lucknow Metro,Red Line,LKO-M-ALM,LKO-M-CBG,7,15,06:00,22:00,8,3
+L29,metro,Lucknow Metro,Red Line,LKO-M-AIR,LKO-M-CBG,17,30,06:00,22:00,8,3
+L30,bus,Sample City Bus,Airport Bus,UDR-BUS,UDR-AIR,50,100,06:00,20:00,60,3
+L31,bus,Sample City Bus,Airport Bus,CHD-BUS,CHD-AIR,40,60,06:00,21:00,30,3
+L32,bus,Sample City Bus,Airport Feeder,COK-AIR,COK-M-ALV,30,60,06:00,22:00,30,3
+L33,metro,Kochi Metro,Blue Line,COK-M-ALV,COK-M-ERS,34,50,06:00,22:00,8,3
+L34,metro,Kochi Metro,Blue Line,COK-M-ERS,COK-M-VYT,9,20,06:00,22:00,8,3
+L35,metro,Kochi Metro,Blue Line,COK-M-ALV,COK-M-VYT,43,60,06:00,22:00,8,3
+L36,bus,Sample City Bus,Airport Bus,VNS-BUS,VNS-AIR,60,80,06:00,20:00,60,3

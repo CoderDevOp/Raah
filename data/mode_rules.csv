@@ -1,0 +1,5 @@
+mode,board_buffer_min,exit_buffer_min,note
+flight,75,25,Security and check-in before; baggage after
+train,20,10,Find platform and coach before; leave station after
+bus,15,5,Reach the bay before departure
+metro,4,3,Ticket and platform access

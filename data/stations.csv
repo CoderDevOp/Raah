@@ -1,0 +1,85 @@
+station_id,name,city_id,type,lat,lon
+DEL-AIR,Indira Gandhi International Airport,DEL,airport,28.5550,77.0850
+DEL-RAIL,New Delhi Railway Station,DEL,rail,28.6430,77.2194
+DEL-BUS,Kashmere Gate ISBT,DEL,bus,28.6686,77.2303
+DEL-M-NDLS,New Delhi Metro,DEL,metro,28.6431,77.2223
+DEL-M-AIR,Airport T3 Metro,DEL,metro,28.5569,77.0867
+DEL-M-KG,Kashmere Gate Metro,DEL,metro,28.6675,77.2285
+DEL-M-HK,Hauz Khas Metro,DEL,metro,28.5433,77.2066
+BOM-AIR,Chhatrapati Shivaji Maharaj International Airport,BOM,airport,19.0974,72.8745
+BOM-RAIL-MC,Mumbai Central Railway Station,BOM,rail,18.9696,72.8194
+BOM-RAIL-CSMT,Mumbai CSMT Railway Station,BOM,rail,18.9398,72.8355
+BOM-BUS,Dadar Bus Stand,BOM,bus,19.0190,72.8430
+BOM-M-AIR,Airport T2 Metro,BOM,metro,19.0980,72.8745
+BOM-M-DDR,Dadar Metro,BOM,metro,19.0185,72.8435
+BOM-M-MC,Mumbai Central Metro,BOM,metro,18.9700,72.8200
+BOM-M-CSMT,CSMT Metro,BOM,metro,18.9405,72.8340
+JAI-AIR,Jaipur International Airport,JAI,airport,26.8242,75.8122
+JAI-RAIL,Jaipur Junction,JAI,rail,26.9196,75.7878
+JAI-BUS,Sindhi Camp Bus Stand,JAI,bus,26.9235,75.8010
+JAI-M-RAIL,Jaipur Railway Station Metro,JAI,metro,26.9190,75.7890
+JAI-M-SC,Sindhi Camp Metro,JAI,metro,26.9226,75.8000
+BLR-AIR,Kempegowda International Airport,BLR,airport,13.1986,77.7066
+BLR-RAIL,KSR Bengaluru Railway Station,BLR,rail,12.9781,77.5697
+BLR-BUS,Kempegowda Bus Station (Majestic),BLR,bus,12.9777,77.5727
+BLR-M-MAJ,Majestic Metro,BLR,metro,12.9757,77.5728
+BLR-M-IND,Indiranagar Metro,BLR,metro,12.9784,77.6387
+GOA-AIR-GOI,Goa Dabolim Airport,GOA,airport,15.3808,73.8314
+GOA-AIR-GOX,Goa Mopa Airport,GOA,airport,15.7443,73.8606
+GOA-RAIL-MAO,Madgaon Junction,GOA,rail,15.2670,73.9700
+GOA-RAIL-THVM,Thivim Railway Station,GOA,rail,15.6300,73.8700
+GOA-BUS,Panaji Bus Stand,GOA,bus,15.4960,73.8370
+HYD-AIR,Rajiv Gandhi International Airport,HYD,airport,17.2403,78.4294
+HYD-RAIL,Secunderabad Junction,HYD,rail,17.4337,78.5016
+HYD-BUS,Mahatma Gandhi Bus Station,HYD,bus,17.3784,78.4830
+HYD-M-SEC,Secunderabad East Metro,HYD,metro,17.4355,78.5055
+HYD-M-AMP,Ameerpet Metro,HYD,metro,17.4357,78.4446
+HYD-M-MGBS,MG Bus Station Metro,HYD,metro,17.3780,78.4800
+MAA-AIR,Chennai International Airport,MAA,airport,12.9822,80.1636
+MAA-RAIL,MGR Chennai Central,MAA,rail,13.0827,80.2755
+MAA-BUS,Koyambedu Bus Terminus,MAA,bus,13.0675,80.2056
+MAA-M-CEN,Chennai Central Metro,MAA,metro,13.0815,80.2727
+MAA-M-AIR,Chennai Airport Metro,MAA,metro,12.9807,80.1642
+MAA-M-CMBT,Koyambedu CMBT Metro,MAA,metro,13.0686,80.2037
+CCU-AIR,Netaji Subhas Chandra Bose International Airport,CCU,airport,22.6547,88.4467
+CCU-RAIL,Howrah Junction,CCU,rail,22.5839,88.3425
+CCU-BUS,Esplanade Bus Terminus,CCU,bus,22.5646,88.3510
+CCU-M-HWH,Howrah Metro,CCU,metro,22.5829,88.3420
+CCU-M-ESP,Esplanade Metro,CCU,metro,22.5646,88.3517
+CCU-M-NOA,Noapara Metro,CCU,metro,22.6399,88.3940
+CCU-M-AIR,Airport Metro (Kolkata),CCU,metro,22.6490,88.4390
+PNQ-AIR,Pune Airport,PNQ,airport,18.5793,73.9089
+PNQ-RAIL,Pune Junction,PNQ,rail,18.5289,73.8744
+PNQ-BUS,Swargate Bus Stand,PNQ,bus,18.5009,73.8580
+PNQ-M-RAIL,Pune Railway Station Metro,PNQ,metro,18.5285,73.8720
+PNQ-M-SWG,Swargate Metro,PNQ,metro,18.5010,73.8590
+AMD-AIR,Ahmedabad Airport,AMD,airport,23.0734,72.6266
+AMD-RAIL,Ahmedabad Junction,AMD,rail,23.0260,72.6010
+AMD-BUS,Geeta Mandir Bus Stand,AMD,bus,23.0137,72.5926
+UDR-AIR,Udaipur Airport,UDR,airport,24.6177,73.8961
+UDR-RAIL,Udaipur City Railway Station,UDR,rail,24.5713,73.6990
+UDR-BUS,Udaipur Bus Stand,UDR,bus,24.5760,73.6970
+AGR-RAIL,Agra Cantt Railway Station,AGR,rail,27.1580,77.9900
+AGR-BUS,Agra ISBT,AGR,bus,27.2120,77.9460
+LKO-AIR,Lucknow Airport,LKO,airport,26.7650,80.8850
+LKO-RAIL,Lucknow Charbagh,LKO,rail,26.8316,80.9239
+LKO-BUS,Alambagh Bus Station,LKO,bus,26.8139,80.9022
+LKO-M-AIR,Lucknow Airport Metro,LKO,metro,26.7672,80.8835
+LKO-M-ALM,Alambagh Metro,LKO,metro,26.8145,80.9030
+LKO-M-CBG,Charbagh Metro,LKO,metro,26.8322,80.9230
+VNS-AIR,Varanasi Airport,VNS,airport,25.4524,82.8593
+VNS-RAIL,Varanasi Junction,VNS,rail,25.3270,82.9870
+VNS-BUS,Varanasi Cantt Bus Stand,VNS,bus,25.3260,82.9900
+CHD-AIR,Chandigarh Airport,CHD,airport,30.6735,76.7885
+CHD-RAIL,Chandigarh Railway Station,CHD,rail,30.7030,76.8210
+CHD-BUS,Chandigarh ISBT 43,CHD,bus,30.7190,76.7480
+ATQ-AIR,Amritsar Airport,ATQ,airport,31.7096,74.7973
+ATQ-RAIL,Amritsar Junction,ATQ,rail,31.6330,74.8670
+ATQ-BUS,Amritsar Bus Stand,ATQ,bus,31.6300,74.8850
+COK-AIR,Kochi Airport,COK,airport,10.1556,76.3910
+COK-RAIL,Ernakulam Junction,COK,rail,9.9690,76.2910
+COK-BUS,Vyttila Mobility Hub,COK,bus,9.9680,76.3190
+COK-M-ALV,Aluva Metro,COK,metro,10.1099,76.3496
+COK-M-ERS,Ernakulam South Metro,COK,metro,9.9685,76.2895
+COK-M-VYT,Vyttila Metro,COK,metro,9.9675,76.3205
+MNL-BUS,Manali Bus Stand,MNL,bus,32.2432,77.1892
