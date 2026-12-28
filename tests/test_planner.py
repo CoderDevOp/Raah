@@ -1,6 +1,6 @@
 """Final tests. They use no internet and do not touch your saved journeys.
 
-Run from the journey-planner folder:  python -m unittest discover tests
+Run from the main project folder:  python -m unittest discover tests
 """
 import sys
 import tempfile

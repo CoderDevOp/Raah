@@ -1,6 +1,6 @@
 """Runs all the tests, four at a time, so that they finish sooner.
 
-Run from the journey-planner folder:  python tests/run_tests.py
+Run from the main project folder:  python tests/run_tests.py
 """
 import subprocess
 import sys

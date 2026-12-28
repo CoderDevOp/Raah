@@ -25,7 +25,7 @@ MAX_KM_FROM_STATION = 60
 if not DB_FILE.exists():
     build()
 network = Network()
-app = FastAPI(title="Journey Planner", description="Prototype. Schedules are sample data.")
+app = FastAPI(title="Raah", description="Prototype. Schedules are sample data.")
 
 
 # ---------- WHAT THE USER SENDS ----------

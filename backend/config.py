@@ -2,7 +2,7 @@
 from pathlib import Path
 
 # ---------- FOLDERS ----------
-ROOT = Path(__file__).parent.parent      # the journey-planner folder
+ROOT = Path(__file__).parent.parent      # the main project folder
 DATA = ROOT / "data"                     # sample data (CSV files)
 DATABASE = ROOT / "database"             # databases made by the app
 FRONTEND = ROOT / "frontend"             # the web page

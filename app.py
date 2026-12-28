@@ -1,4 +1,4 @@
-"""Starts the Journey Planner.
+"""Starts Raah, the journey planner.
 
 Run:  python app.py      then open http://127.0.0.1:8000
 """

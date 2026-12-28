@@ -1,4 +1,6 @@
-# Journey Planner (prototype)
+# Raah: Journey Planner (prototype)
+
+*Raah* (राह) is Hindi for "path".
 
 Plans door-to-door journeys between 18 Indian cities by combining flights, trains, buses, metro,
 taxis and walking. It recommends the cheapest, fastest, most comfortable and balanced journeys.
@@ -72,7 +74,7 @@ If a live API is down, the app uses its own stations and distance estimates.
 ## Folder structure
 
 ```
-journey-planner/
+raah/
 ├── app.py                 starts the app
 ├── requirements.txt       Python packages to install
 ├── README.md

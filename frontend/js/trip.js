@@ -169,12 +169,12 @@ function calendarText(journey) {
   };
   const stamp = new Date().toISOString().replace(/[-:]|\.\d+/g, "");
   const events = journey.legs.filter((leg) => leg.depart !== leg.arrive).flatMap((leg, i) => [
-    "BEGIN:VEVENT", `UID:${stamp}-${i}@journey-planner`, `DTSTAMP:${stamp}`,
+    "BEGIN:VEVENT", `UID:${stamp}-${i}@raah`, `DTSTAMP:${stamp}`,
     `DTSTART:${utc(leg.depart)}`, `DTEND:${utc(leg.arrive)}`,
     `SUMMARY:${safe(`${MODES[leg.mode][0]}: ${leg.from.name} to ${leg.to.name}`)}`,
     `LOCATION:${safe(leg.from.name)}`,
     `DESCRIPTION:${safe(`${leg.name}, ${rupees(leg.fare)}. ${leg.source}.`)}`, "END:VEVENT"]);
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Journey Planner//Prototype//EN", ...events,
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Raah//Prototype//EN", ...events,
     "END:VCALENDAR"].map(fold).join("\r\n") + "\r\n";
 }
 
