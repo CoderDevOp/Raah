@@ -55,7 +55,11 @@ looked up with Photon, as in the search form.
 
 - Place search and real road distances from free live APIs
 - Limits for budget, time, comfort, group size, transport modes and leaving time
-- **Ask Raah** chatbot: type "Delhi to Manali on Friday under 3000" and get routes
+- Clickable city map showing direct flights, trains and buses
+- **Play journey** moves a vehicle along the route with a running clock
+- A coloured time strip on each route shows travel and waiting time
+- **Ask Raah** chatbot answers questions about the open journey, and can start a delay or cancellation check
+- Type in the chat "Delhi to Manali on Friday under 3000" and get routes
 - Every route is listed as a numbered card, recommended ones first, and all can be compared on one map
 - Change any part of a journey: later connections, times and fares are recalculated
 - Simulate a delay or cancellation and get alternative routes
@@ -114,7 +118,8 @@ raah/
 ├── frontend/              the web page
 │   ├── index.html
 │   ├── css/style.css
-│   ├── js/                app.js, map.js, compare.js, trip.js, chat.js
+│   ├── js/                app.js, map.js, compare.js, trip.js, chat.js,
+│   │                      explore.js (city map), play.js (animation)
 │   └── libs/leaflet/      the map library
 ├── data/                  sample data (CSV files)
 ├── database/              made by the app: planner.db, saved_trips.db

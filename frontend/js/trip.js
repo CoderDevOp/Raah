@@ -80,6 +80,7 @@ async function saveCurrent() {
 async function openTrip(id) {
   showStatus("Opening journey…");
   $("results").hidden = true;
+  $("ideas").hidden = true;
   clearMap();
   try {
     const reply = await fetch("/api/trips/" + encodeURIComponent(id))
@@ -100,6 +101,7 @@ async function openTrip(id) {
     history.replaceState(null, "", linkTo(id));
   } catch (error) {
     showStatus(error.message, true);
+    showCities();
   }
 }
 
@@ -110,14 +112,14 @@ function fillForm(search) {
   }
   $("date").value = search.travel_date;
   $("leave").value = search.leave_after?.slice(0, 5) ?? "";
-  $("travellers").value = search.travellers;
+  $("travellers").value = search.travellers ?? 1;
   $("budget").value = search.budget ?? "";
   $("hours").value = search.max_hours ?? "";
   $("comfort").value = search.min_comfort ?? "";
   document.querySelectorAll("[name=mode]").forEach((box) => {
     box.checked = !search.modes || search.modes.includes(box.value);
   });
-  $("taxi").checked = search.allow_taxi;
+  $("taxi").checked = search.allow_taxi ?? true;
 }
 
 // ---------- JOURNEY AS TEXT ----------

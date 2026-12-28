@@ -12,12 +12,13 @@ function toggleChat(open) {
   $("chat-open").setAttribute("aria-expanded", open);
   if (!open) return $("chat-open").focus();
   if (!$("chat-log").children.length) {
-    say("Hi! Tell me where you want to go, and I'll find the routes.");
+    say("Namaste! Tell me where you want to go, and I'll find the routes.");
     ideas(["Delhi to Udaipur on Friday", "Cheapest way from Mumbai to Goa tomorrow", "What if my bus is cancelled?"]);
   }
   showMode();
   $("chat-text").focus();
 }
+$("chat-open").prepend(svg("icon", "M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM7 9h10v2H7V9zm7 5H7v-2h7v2zm3-6H7V6h10v2z"));
 $("chat-open").addEventListener("click", () => toggleChat(true));
 $("chat-close").addEventListener("click", () => toggleChat(false));
 $("chat").addEventListener("keydown", (event) => { if (event.key === "Escape") toggleChat(false); });
@@ -67,8 +68,11 @@ async function ask(text) {
   $("chat-text").value = "";
   document.querySelectorAll(".ideas").forEach((old) => old.remove());
   addToLog(make("div", "bubble mine", text));
-  const waiting = say("Thinking…");
+  const waiting = make("div", "bubble typing", make("i", ""), make("i", ""), make("i", ""));
+  waiting.setAttribute("aria-label", "Raah is thinking");
+  addToLog(waiting);
   try {
+    if (answerAboutJourney(text)) return;
     // If the user searched with the form meanwhile, continue from that search.
     if (lastSearch && lastSearch !== chatSearch) {
       const { min_comfort, ...details } = lastSearch;
@@ -89,53 +93,97 @@ async function ask(text) {
 }
 
 // ---------- RUN THE SEARCH ----------
-// Fills in the form, so the user can see and correct every detail.
-function fillForm(details) {
-  for (const id of ["start", "end"]) {
-    chosen[id] = details[id];
-    $(id).value = details[id].name;
-  }
-  $("date").value = details.travel_date;
-  $("leave").value = details.leave_after ?? "";
-  $("travellers").value = details.travellers ?? 1;
-  $("budget").value = details.budget ?? "";
-  $("hours").value = details.max_hours ?? "";
-  $("comfort").value = "";
-  document.querySelectorAll("[name=mode]").forEach((box) => {
-    box.checked = !details.modes || details.modes.includes(box.value);
-  });
-  $("taxi").checked = details.allow_taxi ?? true;
-}
-
-async function searchFromChat({ reply, search: details, prefer }) {
+// fillForm (trip.js) puts the details in the form, so the user can correct them.
+async function searchFromChat({ understood, search: details, prefer }) {
   fillForm(details);
-  const understood = make("p", "understood", `I understood: ${reply}`);
+  const heard = make("div", "heard", make("small", "", "I understood"),
+    ...understood.map((part) => make("span", "", part)));
   await search(new Event("submit"));
   chatSearch = lastSearch;
   if ($("results").hidden) {                       // nothing found, or an error
-    say(understood, $("status").textContent);
+    say(heard, $("status").textContent);
     return ideas(["Any budget", "Any transport"]);
   }
   // Pick the kind of journey the user asked for, or the balanced one.
   const wanted = routeResults.find((r) => r.labels.includes(prefer ?? "Balanced")) ?? current;
   select(wanted);
-  const { journey } = wanted;
-  const trips = journey.legs.filter((leg) => leg.trip_id).map((leg) => MODES[leg.mode][0].toLowerCase());
-  const label = prefer ? `The ${prefer.toLowerCase()} one` : "The best balanced one";
   const count = routeResults.length;
-  say(understood, `I found ${count} ${count === 1 ? "route" : "routes"}. ${label} is by ${
-    trips.join(", then ") || "local transport"}: ${rupees(journey.fare)}, ${duration(journey.minutes)}, leaving ${
-    dayName(journey.depart)} at ${clock(journey.depart)}.`, seeResults(wanted));
-  ideas(["Cheapest", "Fastest", "Only trains", "Return trip"].filter((text) => text !== prefer));
+  const best = [wanted, ...routeResults.filter((r) => r !== wanted)].slice(0, 3);
+  const bubble = say(heard, `I found ${count} ${count === 1 ? "route" : "routes"}. ${
+    count > 1 ? `The ${prefer ? prefer.toLowerCase() : "best balanced"} one is first.` : ""}`,
+  ...best.map(chatCard));
+  ideas(["Cheapest", "Fastest", "Only trains", "Return trip", "When do I arrive?"].filter((text) => text !== prefer));
+  $("chat-log").scrollTop = bubble.offsetTop - $("chat-log").offsetTop - 10;    // start of the answer
 }
 
-// On a phone the chat covers the results, so this button closes it.
-function seeResults(result) {
-  const button = make("button", "show", "See this route");
-  button.type = "button";
-  button.addEventListener("click", () => {
-    toggleChat(false);
+// ---------- ROUTE CARDS IN THE CHAT ----------
+// The same facts and time strip as the big cards. Clicking one shows it.
+function chatCard(result) {
+  const { journey, labels, number } = result;
+  const trips = journey.legs.filter((leg) => leg.trip_id).map((leg) => MODES[leg.mode][0]);
+  const card = make("button", "chat-card",
+    make("span", "label", labels.join(" + ") || `Route ${number}`),
+    make("strong", "", duration(journey.minutes)), make("strong", "", rupees(journey.fare)),
+    timeStrip(journey),
+    make("span", "soft", `${trips.join(", then ") || "Local transport"} · leaves ${clock(journey.depart)}, ${dayName(journey.depart)}`));
+  card.type = "button";
+  card.addEventListener("click", () => {
+    if (!document.contains(result.card)) return say("That was an earlier search. Ask me again to see it.");
+    select(result);
+    if (window.innerWidth <= 820) toggleChat(false);      // the chat covers the page on a phone
     result.card.scrollIntoView({ block: "start" });
   });
-  return button;
+  return card;
+}
+
+// ---------- QUESTIONS ABOUT THE OPEN JOURNEY ----------
+// Answered from the journey on the page, so these are instant and exact.
+// Returns true if the message was such a question.
+function answerAboutJourney(text) {
+  if (!current || $("results").hidden || /\b(from|to|via|on|tomorrow|today)\b/i.test(text)) return false;
+  const { journey } = current;
+  const trips = journey.legs.filter((leg) => leg.trip_id && leg.part.kind === "trip");
+  if (/\b(cancel|cancelled|canceled|delay|delayed|late|missed)\b/i.test(text) && trips.length) {
+    say("Let's see what happens. Which one has the problem?");
+    chooseProblem(trips, !/delay|late/i.test(text));
+  } else if (/\b(when|what time)\b.*\b(arrive|reach|get there)\b|\barrival\b/i.test(text)) {
+    say(`You arrive at ${journey.legs.at(-1).to.name} at ${clock(journey.arrive)} on ${dayName(journey.arrive)}.`);
+  } else if (/\b(when|what time)\b.*\b(leave|start|depart)\b/i.test(text)) {
+    say(`Leave at ${clock(journey.depart)} on ${dayName(journey.depart)}.`);
+  } else if (/\bhow long\b|\bduration\b/i.test(text)) {
+    say(`It takes ${duration(journey.minutes)} door to door.`);
+  } else if (/\bhow much\b|\b(price|cost|fare)\b/i.test(text)) {
+    say(`The total is ${rupees(journey.fare)} for ${journey.travellers} ${journey.travellers === 1 ? "traveller" : "travellers"}. Fares are sample data.`);
+  } else if (/\b(stops?|changes)\b/i.test(text)) {
+    say(`${stopsText(journey)}.`);
+  } else if (/\b(explain|details?|steps?|describe)\b/i.test(text)) {
+    const list = make("ol", "", ...journey.legs.map((leg) =>
+      make("li", "", `${clock(leg.depart)} ${MODES[leg.mode][0]}: ${leg.from.name} to ${leg.to.name}`)));
+    say("Here is the open journey, step by step:", list);
+  } else return false;
+  return true;
+}
+
+// ---------- DELAY OR CANCEL FROM THE CHAT ----------
+// Opens the same panel as the "Delay or cancel" button and runs the check.
+function chooseProblem(trips, cancelled) {
+  const what = cancelled ? "cancelled" : "2 hours late";
+  addToLog(make("div", "ideas", ...trips.map((leg) => {
+    const button = make("button", "", icon(leg.mode), `${clock(leg.depart)} ${MODES[leg.mode][0].toLowerCase()} is ${what}`);
+    button.type = "button";
+    button.addEventListener("click", () => {
+      const row = [...document.querySelectorAll("#timeline .leg")][current.journey.legs.indexOf(leg)];
+      const open = row && [...row.querySelectorAll("button")].find((b) => b.textContent === "Delay or cancel");
+      if (!open) return say("That journey has changed. Please ask me again.");
+      document.querySelectorAll(".options").forEach((old) => old.remove());
+      open.click();
+      row.querySelector(".problem-form select").value = cancelled ? "" : "120";
+      row.querySelector(".problem-form .use").click();
+      document.querySelectorAll(".ideas").forEach((old) => old.remove());
+      say(`I've opened the ${clock(leg.depart)} ${MODES[leg.mode][0].toLowerCase()} on the left, with what you can do next. This is a simulation, not live information.`);
+      if (window.innerWidth <= 820) toggleChat(false);
+      row.scrollIntoView({ block: "start" });
+    });
+    return button;
+  })));
 }

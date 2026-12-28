@@ -26,6 +26,7 @@ const icon = (mode) => svg("icon", ICONS[mode]);
 // ---------- CREATE THE MAP ----------
 // Uses free OpenStreetMap pictures. The page still works if the map cannot load.
 let map = null, lines, labels;
+let cityLayer;           // the clickable cities, filled by explore.js
 let shown = null;        // the journey on the map now
 let paths = [];          // the points of each part's line
 let target = null;       // the points we last zoomed to
@@ -37,6 +38,7 @@ if (window.L) {
   }).addTo(map);
   lines = L.layerGroup().addTo(map);
   labels = L.layerGroup().addTo(map);
+  cityLayer = L.layerGroup().addTo(map);
   map.on("zoomend", drawLabels);
   // When the map's box changes size (the trip bar appears), fit the route again.
   new ResizeObserver(() => { map.invalidateSize({ animate: false }); fitTarget(); }).observe(document.getElementById("map"));
@@ -45,6 +47,8 @@ if (window.L) {
 }
 
 function clearMap() {
+  stopPlaying();
+  cityLayer?.clearLayers();
   shown = null;
   target = null;
   compared = null;
@@ -201,13 +205,13 @@ function drawLabels() {
   // Name each stop on the way if there is a free space below or above it.
   shown.legs.slice(1).forEach((leg) => {
     const p = leg.from, width = Math.min(210, p.name.length * 7 + 16);
-    dot(p, "#17252a", 6);
+    dot(p, "#15181d", 6);
     const above = [false, true].find((side) => isFree(box(p, width, 24, side)));
     if (above === undefined) return;
     put([p.lat, p.lon], make("div", `pin stop${above ? " above" : ""}`, make("span", "", p.name)), 500);
     used.push(box(p, width, 24, above));
   });
-  dot(first, "#17252a", 10);
+  dot(first, "#15181d", 10);
   dot(last, "#a61e1e", 10);
 }
 
@@ -222,15 +226,15 @@ function drawTripBar() {
     b.addEventListener("click", action);
     return b;
   };
-  const parts = make("div", "parts", button("Whole trip", null, "#17252a", showAll),
+  const parts = make("div", "parts", button("Whole trip", null, "#15181d", showAll),
     ...shown.legs.map((leg, i) => {
       const [name, colour] = MODES[leg.mode];
       const b = button(`${clock(leg.depart)} ${name}`, icon(leg.mode), colour, () => showPart(i));
       b.title = `${leg.from.name} to ${leg.to.name}`;
       return b;
     }));
-  bar.replaceChildren(
-    make("strong", "", `${shown.legs[0].from.name} → ${shown.legs.at(-1).to.name}`), parts);
+  bar.replaceChildren(make("div", "bar-head",
+    make("strong", "", `${shown.legs[0].from.name} → ${shown.legs.at(-1).to.name}`), playButton()), parts);
   bar.hidden = false;
 }
 
@@ -272,6 +276,8 @@ async function roadFor(leg) {
 // ---------- DRAW A JOURNEY ----------
 // Draw simple lines at once, then swap in real roads as they arrive.
 async function drawJourney(journey) {
+  stopPlaying();
+  cityLayer?.clearLayers();
   shown = journey;
   compared = null;
   drawTripBar();

@@ -23,6 +23,7 @@ $("compare").addEventListener("click", () => {
 });
 
 function openRoutes() {
+  stopPlaying();
   routes = routeResults.map((r) => r.journey);   // includes the user's changes
   activeRoute = pinnedRoute = null;
   $("routes").hidden = false;
@@ -77,6 +78,7 @@ function routeCard(journey, i) {
     make("span", "number", String(i + 1)),
     make("div", "", make("div", "big", duration(journey.minutes)), make("div", "path", ...path)),
     make("span", "big", rupees(journey.fare)),
+    timeStrip(journey),
     make("span", ""),
     make("div", "", make("div", "", stopsText(journey)),
       make("div", "soft", `Leave ${dayName(journey.depart)} ${clock(journey.depart)}, arrive ${dayName(journey.arrive)} ${clock(journey.arrive)}`),
@@ -104,7 +106,7 @@ function drawRouteBar() {
   };
   bar.replaceChildren(
     make("strong", "", `${routes.length} routes: ${first.legs[0].from.name} → ${first.legs.at(-1).to.name}`),
-    make("div", "parts", button("All routes", "#17252a", () => highlight(null, true)),
+    make("div", "parts", button("All routes", "#15181d", () => highlight(null, true)),
       ...routes.map((r, i) => button(`${i + 1}. ${rupees(r.fare)}, ${duration(r.minutes)}`,
         ROUTE_COLOURS[i], () => highlight(i, true)))));
   bar.hidden = false;
@@ -194,7 +196,7 @@ function drawRoutes() {
     trips.slice(1).forEach((leg, n) => cities.set(changes[n].city, leg.from));
   });
   const cityLabels = [...cities].map(([name, p]) => {
-    L.circleMarker([p.lat, p.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#17252a", fillOpacity: 1, interactive: false }).addTo(labels);
+    L.circleMarker([p.lat, p.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#15181d", fillOpacity: 1, interactive: false }).addTo(labels);
     return [name, p];
   });
 

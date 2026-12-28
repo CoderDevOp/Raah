@@ -142,6 +142,8 @@ async function send(address, data) {
 async function search(event) {
   event.preventDefault();
   $("results").hidden = true;
+  $("ideas").hidden = true;
+  $("loading").hidden = false;
   clearMap();
   $("submit").disabled = true;
   try {
@@ -155,7 +157,9 @@ async function search(event) {
     showResults(data);
   } catch (error) {
     showStatus(error.message, true);
+    showCities();                            // nothing to draw, so show the city map again
   } finally {
+    $("loading").hidden = true;
     $("submit").disabled = false;
   }
 }
@@ -210,10 +214,36 @@ function fillCard({ card, labels, journey, number, history }) {
   card.replaceChildren(
     label,
     make("span", "big", duration(journey.minutes)), make("span", "big", rupees(journey.fare)),
+    timeStrip(journey),
     make("span", "soft", `${dayName(journey.depart)}, ${clock(journey.depart)} to ${
       sameDay(journey.depart, journey.arrive) ? "" : dayName(journey.arrive) + ", "}${clock(journey.arrive)}`),
     make("span", "soft", `${modes.join(", ") || "Walk"} · comfort ${journey.comfort}/10`),
     make("span", "soft", stopsText(journey)));
+}
+
+// ---------- TIME STRIP ----------
+// A bar as long as the whole journey. Each colour is one part, and the striped
+// gaps are waiting time, so routes can be compared at a glance.
+function timeStrip(journey) {
+  const strip = make("span", "strip");
+  strip.setAttribute("aria-hidden", "true");       // the same facts are in the text below
+  const add = (minutes, className, title) => {
+    const piece = make("span", className);
+    piece.style.flexGrow = minutes;
+    piece.title = `${title}, ${duration(minutes)}`;
+    strip.append(piece);
+    return piece;
+  };
+  journey.legs.forEach((leg, i) => {
+    const previous = journey.legs[i - 1];
+    const wait = previous ? minutesBetween(previous.arrive, leg.depart) : 0;
+    if (wait > 0) add(wait, "gap", "Waiting");
+    const minutes = minutesBetween(leg.depart, leg.arrive);
+    const piece = add(minutes, "piece", MODES[leg.mode][0]);
+    piece.style.setProperty("--colour", MODES[leg.mode][1]);
+    if (minutes / journey.minutes > 0.12) piece.append(icon(leg.mode));
+  });
+  return strip;
 }
 
 // ---------- STOPS IN WORDS ----------
@@ -426,6 +456,10 @@ $("swap").addEventListener("click", () => {
   [chosen.start, chosen.end] = [chosen.end, chosen.start];
   [$("start").value, $("end").value] = [$("end").value, $("start").value];
 });
+
+// ---------- BUTTON PICTURES ----------
+$("swap").append(svg("icon", "M16 17.01V10h-2v7.01h-3L15 21l4-3.99h-3zM9 3 5 6.99h3V14h2V6.99h3L9 3z"));
+document.querySelectorAll(".chip").forEach((chip) => chip.prepend(icon(chip.dataset.icon)));
 
 // ---------- START THE PAGE ----------
 // Get the boxes ready and set the date to tomorrow.

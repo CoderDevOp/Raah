@@ -72,6 +72,16 @@ class PlannerTests(unittest.TestCase):
                 self.assertEqual((began.hour, began.minute), (0, 0))
                 self.assertIn(str(began.isoweekday()), app.network.trips[leg["trip_id"]]["days"])
 
+    # ---------- CITY MAP ----------
+    # Every city is listed, can be used as a place, and has a direct service.
+    def test_city_map(self):
+        data = app.cities()
+        self.assertEqual(len(data["cities"]), len(app.network.cities))
+        linked = {city for link in data["links"] for city in (link["a"], link["b"])}
+        for city in data["cities"]:
+            self.assertEqual(app.nearest_city(app.Place(**{k: city[k] for k in ("name", "lat", "lon")})), city["id"])
+            self.assertIn(city["id"], linked)
+
     # ---------- CHATBOT ----------
     # These use the keyword rules only, so the AI model is not needed.
     def talk(self, *messages):

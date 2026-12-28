@@ -409,6 +409,19 @@ def delete_saved(trip_id: str, x_trip_key: str = Header()):
     return {"deleted": True}
 
 
+# ---------- CITIES FOR THE MAP ----------
+# Every city, and which pairs have a direct flight, train or bus.
+@app.get("/api/cities")
+def cities():
+    pairs = set()
+    for trip_id, trip in network.trips.items():
+        ids = [network.stations[s["station_id"]]["city_id"] for s in network.stops[trip_id]]
+        pairs |= {(*sorted((a, b)), trip["mode"]) for i, a in enumerate(ids) for b in ids[i + 1:] if a != b}
+    return {"cities": [{"id": city_id, "city": name.title(), **chat.city_place(network, name)}
+                       for name, city_id in network.cities.items()],
+            "links": [{"a": a, "b": b, "mode": mode} for a, b, mode in sorted(pairs)]}
+
+
 # ---------- CHATBOT ----------
 # "known" is what the chat has understood so far. The page keeps it and sends it
 # back with each message, so the server does not store any conversation.

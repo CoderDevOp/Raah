@@ -238,16 +238,19 @@ def combine_places(net, text, rules):
 
 
 # ---------- FROM A NAME TO A PLACE ----------
-# A city name means its main railway station (or bus stand). Anything else is
-# looked up in the place search. Returns None if it is not near our cities.
+# A city name means its main railway station (or bus stand).
+def city_place(net, city):
+    stations = {net.stations[s]["type"]: net.stations[s] for s in net.stations_in[net.cities[city]]}
+    station = stations.get("rail") or stations["bus"]
+    return {"name": f"{city.title()} ({station['name']})", "lat": station["lat"], "lon": station["lon"]}
+
+
+# Anything else is looked up in the place search. Returns None if it is not near our cities.
 def find_place(net, name):
     name = re.sub(r"^(the|my home in|home in) ", "", name.strip())
     cities = cities_in(net, name)
     if len(cities) == 1 and cities[0][0] == 0 and cities[0][1] == len(name):
-        city_id = net.cities[cities[0][2]]
-        stations = {net.stations[s]["type"]: net.stations[s] for s in net.stations_in[city_id]}
-        station = stations.get("rail") or stations["bus"]
-        return {"name": f"{cities[0][2].title()} ({station['name']})", "lat": station["lat"], "lon": station["lon"]}
+        return city_place(net, cities[0][2])
     main = [net.stations[s] for s in net.trips_at]
     if cities:                               # "city palace udaipur" must be in Udaipur
         main = [s for s in main if s["city_id"] == net.cities[cities[-1][2]]]
@@ -275,7 +278,7 @@ def in_words(known):
         parts.append(" or ".join(known["modes"]) + " only")
     if known.get("allow_taxi") is False:
         parts.append("no taxis")
-    return ", ".join(parts)
+    return parts
 
 
 # ---------- ANSWER A MESSAGE ----------
@@ -288,7 +291,7 @@ def answer(net, message, known, today=None):
 
     def reply(words, search=None, prefer=None):
         return {"reply": words, "known": known, "search": search, "prefer": prefer,
-                "ai": ai_model.status}
+                "understood": in_words(known) if search else [], "ai": ai_model.status}
 
     # Questions about the site, when no place is mentioned.
     if not places:
@@ -337,4 +340,4 @@ def answer(net, message, known, today=None):
     if distance_km(known["start"], known["end"]) < 0.1:
         return reply("The start and destination are the same place. Where do you want to go?")
     known.setdefault("travel_date", (today + timedelta(days=1)).isoformat())
-    return reply(in_words(known), {k: v for k, v in known.items() if v is not None}, prefer)
+    return reply(", ".join(in_words(known)), {k: v for k, v in known.items() if v is not None}, prefer)
