@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 import requests
 
 from backend import api as app
-from backend import build_db, live_apis, storage
+from backend import build_db, chat, live_apis, storage
 
 # ---------- TEST PLACES ----------
 # One address in each of the 18 cities, and the next Monday at least a week away.
@@ -71,6 +71,58 @@ class PlannerTests(unittest.TestCase):
                     minutes=leg["delay"] + stop["depart_min"])
                 self.assertEqual((began.hour, began.minute), (0, 0))
                 self.assertIn(str(began.isoweekday()), app.network.trips[leg["trip_id"]]["days"])
+
+    # ---------- CHATBOT ----------
+    # These use the keyword rules only, so the AI model is not needed.
+    def talk(self, *messages):
+        known = {}
+        for message in messages:
+            reply = app.chat_message(app.ChatRequest(message=message, known=known))
+            known = reply["known"]
+        return reply
+
+    def test_chat_understands_one_message(self):
+        search = self.talk("Delhi to Manali on 4 March under 9000 with 2 friends, no flights")["search"]
+        self.assertIn("Delhi", search["start"]["name"])
+        self.assertIn("Manali", search["end"]["name"])
+        self.assertTrue(search["travel_date"].endswith("-03-04"))
+        self.assertEqual((search["budget"], search["travellers"], search["modes"]), (9000, 3, ["bus", "train"]))
+        self.assertTrue(app.plan(app.PlanRequest(**search))["found"])
+
+    def test_chat_remembers_earlier_messages(self):
+        reply = self.talk("I want to go to Goa", "Pune", "only trains", "after 6 pm", "cheapest")
+        search = reply["search"]
+        self.assertIn("Pune", search["start"]["name"])
+        self.assertIn("Goa", search["end"]["name"])
+        self.assertEqual((search["modes"], search["leave_after"], reply["prefer"]), (["train"], "18:00", "Cheapest"))
+        back = self.talk("Pune to Goa", "return trip")["search"]
+        self.assertIn("Goa", back["start"]["name"])
+
+    def test_chat_reads_dates(self):
+        tuesday = date(2026, 12, 29)
+        for text, expected in [("tomorrow", "2026-12-30"), ("day after tomorrow", "2026-12-31"),
+                               ("on friday", "2027-01-01"), ("next tuesday", "2027-01-05"),
+                               ("5th jan", "2027-01-05"), ("jan 5", "2027-01-05"), ("31 dec", "2026-12-31"),
+                               ("5/1", "2027-01-05"), ("this weekend", "2027-01-02"), ("31 feb", "None"),
+                               ("hello", "None")]:
+            self.assertEqual(str(chat.read_date(text, tuesday)), expected, text)
+
+    def test_chat_handles_odd_messages(self):
+        for message in ("hello", "???", "to London from Delhi", "Delhi to Delhi", "999 people", "how do I book?",
+                        "what if my bus is cancelled?", "9" * 300, "under 0", "after 99 pm"):
+            reply = self.talk(message)
+            self.assertIsNone(reply["search"], message)
+            self.assertTrue(reply["reply"])
+            app.ChatRequest(message="next", known=reply["known"])      # must stay valid
+
+    def test_chat_does_not_mix_up_arriving_and_leaving(self):
+        self.assertNotIn("leave_after", self.talk("Pune to Goa, I must reach by evening")["search"])
+        self.assertEqual(self.talk("Pune to Goa in the evening")["search"]["leave_after"], "17:00")
+
+    def test_chat_ignores_places_invented_by_the_ai(self):
+        invented = {"from": "Delhi", "to": "Goa", "travellers": None}
+        with patch.object(chat.ai_model, "ask", return_value=invented):
+            self.assertIsNone(self.talk("tell me a joke")["search"])
 
     # ---------- SEARCH AND RANKING ----------
     # Split into three parts, so that they can run at the same time.

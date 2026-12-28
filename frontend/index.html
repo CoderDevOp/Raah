@@ -118,10 +118,27 @@
     <div id="map"></div>
   </aside>
 
+  <!-- ---------- CHATBOT ---------- -->
+  <!-- The button opens the chat window. chat.js adds the messages. -->
+  <button type="button" id="chat-open" aria-expanded="false" aria-controls="chat">Ask Raah</button>
+  <section id="chat" aria-label="Chat with Raah" hidden>
+    <div class="chat-head">
+      <div><strong>Ask Raah</strong><small id="chat-mode"></small></div>
+      <button type="button" id="chat-close">Close</button>
+    </div>
+    <div id="chat-log" role="log" aria-live="polite"></div>
+    <form id="chat-form">
+      <input id="chat-text" type="text" maxlength="300" autocomplete="off" aria-label="Your message"
+             placeholder="Delhi to Manali on Friday">
+      <button type="submit" id="chat-send">Send</button>
+    </form>
+  </section>
+
   <script src="libs/leaflet/leaflet.js"></script>
   <script src="js/map.js"></script>
   <script src="js/app.js"></script>
   <script src="js/compare.js"></script>
   <script src="js/trip.js"></script>
+  <script src="js/chat.js"></script>
 </body>
 </html>

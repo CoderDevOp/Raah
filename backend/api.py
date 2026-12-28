@@ -9,6 +9,7 @@ from fastapi import FastAPI, Header, HTTPException, Query
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
+from backend import ai_model, chat
 from backend.build_db import build, distance_km
 from backend.change import change_options, make_plan, rebuild, side_effects, trip_leg
 from backend.config import DB_FILE, FRONTEND
@@ -406,6 +407,41 @@ def delete_saved(trip_id: str, x_trip_key: str = Header()):
     if not delete_trip(trip_id, x_trip_key):
         raise HTTPException(404, "This saved journey does not exist or was already deleted.")
     return {"deleted": True}
+
+
+# ---------- CHATBOT ----------
+# "known" is what the chat has understood so far. The page keeps it and sends it
+# back with each message, so the server does not store any conversation.
+class KnownTrip(BaseModel):
+    start: Place | None = None
+    end: Place | None = None
+    travel_date: date | None = None
+    leave_after: time | None = None
+    travellers: int = Field(default=1, ge=1, le=20)
+    budget: int | None = Field(default=None, gt=0)
+    max_hours: int | None = Field(default=None, gt=0)
+    modes: set[Literal["flight", "train", "bus"]] | None = None
+    allow_taxi: bool = True
+
+
+class ChatRequest(BaseModel):
+    message: str = Field(min_length=1, max_length=300)
+    known: KnownTrip = KnownTrip()
+
+
+@app.post("/api/chat")
+def chat_message(request: ChatRequest):
+    known = request.known.model_dump(mode="json", exclude_none=True)
+    if "modes" in known:
+        known["modes"] = sorted(known["modes"])
+    if "leave_after" in known:
+        known["leave_after"] = known["leave_after"][:5]
+    return chat.answer(network, request.message, known)
+
+
+@app.get("/api/chat/status")
+def chat_status():
+    return {"ai": ai_model.status}
 
 
 # ---------- WEB PAGE ----------
